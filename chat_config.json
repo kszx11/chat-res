@@ -1,0 +1,10 @@
+{
+  "conversation_extension": ".conversation",
+  "default_file": "default.conversation",
+  "prompt_username": "",
+  "prompt_computer_name": "",
+  "auto_save_load_conversation": true,
+  "use_model": "gpt-5.3-chat-latest",
+  "prompts_filename": "prompts.json",
+  "show_token_info": false
+}
