@@ -45,8 +45,6 @@ class ChatBase:
         self.messages = copy.deepcopy(self.fresh_messages)
         self.show_token_info = False
         self.total_tokens = 0  # This is recalculated after each call
-        self.prompts_filename = 'prompts.json'
-        self.prompts = []
         self.clip = ''
         self.function_handlers = {}
         self.mcp_manager = McpManager(os.path.join(self.file_directory, MCP_CONFIG_FILENAME))
@@ -92,7 +90,6 @@ class ChatBase:
         print('/show token info off')
         print('/show token info on')
         print('/add system prompt')
-        print('/select prompt')
         print('/quit | /exit | /stop')
         print('/show | /show messages | /show conversation')
         print('/clear | /reset | /new chat | /new conversation')
@@ -164,8 +161,6 @@ class ChatBase:
             self.prompt_computer_name = config['prompt_computer_name']
             self.auto_save_load_conversation = config['auto_save_load_conversation']
             self.set_model(config['use_model'])
-            self.prompts_filename = config['prompts_filename']
-            self.prompts = list(self.open_file(self.prompts_filename))
             self.show_token_info = config['show_token_info']
 
     def save_config_settings(self):
@@ -176,7 +171,6 @@ class ChatBase:
             'prompt_computer_name': self.prompt_computer_name,
             'auto_save_load_conversation': self.auto_save_load_conversation,
             'use_model': self.use_model,
-            'prompts_filename': self.prompts_filename,
             'show_token_info': self.show_token_info,
         }
         self.save_pretty_file(config, CHAT_CONFIG_FILENAME)
@@ -458,26 +452,6 @@ class ChatBase:
         self.append_message("user", add_prompt)
         return True
 
-    def select_prompt_command(self, output=None):
-        for counter, prompt in enumerate(self.prompts):
-            self.log_out(f"{counter}: {list(prompt.keys())[0]}", output)
-
-        index_of_prompt = input("Which prompt: ")
-        if not index_of_prompt:
-            return True
-
-        prompt = self.prompts[int(index_of_prompt)]
-        values = list(prompt.values())
-        add_replace = input("Add User Prompt or Replace System prompt? (a/r): ")
-        if add_replace == 'a':
-            self.append_message("user", values[0])
-        elif add_replace == 'r':
-            filtered_array = self.filter_dict_array_by_key_value(self.messages, "role", "system")
-            filtered_array[FIRST]['content'] = values[0]
-            self.chat_prompt = list(prompt.keys())[0]
-            self.refresh_token_state()
-        return True
-
     def load_conversation_command(self, filename, output=None):
         conversation_filename = self.get_conversation_filename(filename)
         self.set_messages(self.open_file(conversation_filename))
@@ -704,7 +678,6 @@ class ChatBase:
             'gpt-5.3-codex': lambda: self.switch_model_command('gpt-5.3-codex', output),
             'list functions': lambda: self.list_functions_command(output),
             'add prompt': lambda: self.add_prompt_command(output),
-            'select prompt': lambda: self.select_prompt_command(output),
             'load': lambda: self.load_default_conversation_command(output),
             'load file': lambda: self.load_named_conversation_command(output),
             'load from a file': lambda: self.load_named_conversation_command(output),

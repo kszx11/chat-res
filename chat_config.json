@@ -4,7 +4,6 @@
   "prompt_username": "",
   "prompt_computer_name": "",
   "auto_save_load_conversation": true,
-  "use_model": "gpt-5.3-chat-latest",
-  "prompts_filename": "prompts.json",
+  "use_model": "gpt-5.4",
   "show_token_info": false
 }

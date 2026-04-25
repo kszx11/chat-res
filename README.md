@@ -8,7 +8,7 @@ Standalone extraction of the `chat-res.py` Responses API chatbot.
 - `chat_base.py`: shared CLI/chat runtime
 - `mcp_*.py`: optional MCP client support
 - `openai_models.py`: local model metadata
-- `chat_config.json`, `mcp_config.json`, `prompts.json`: runtime configuration
+- `chat_config.json`, `mcp_config.json`: runtime configuration
 
 ## What changed from the parent repo
 
